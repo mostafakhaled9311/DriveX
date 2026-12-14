@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DriveX: اكتشف السيارات والمواصفات ونصائح الصيانة وأخبار عالم المحركات.">
+  <title>DriveX | كل ما يخص عربيتك</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home"><span>🚘</span> عالم <b>السيارات</b></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+    <nav id="navMenu">
+      <a href="#home">الرئيسية</a>
+      <a href="#cars">السيارات</a>
+      <a href="#tips">نصائح الصيانة</a>
+      <a href="#about">عن الموقع</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">كل ما تحتاج معرفته عن عالم المحركات</span>
+        <h1>عربيتك تبدأ<br><span>من هنا</span></h1>
+        <p>اكتشف موديلات مختلفة، تعرّف على المواصفات، وخد نصائح تساعدك تهتم بعربيتك.</p>
+        <a class="primary-btn" href="#cars">اكتشف السيارات <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-label="رسم توضيحي لسيارة رياضية">
+        <div class="speed speed-one"></div><div class="speed speed-two"></div>
+        <div class="car-emoji">🏎️</div>
+        <div class="hero-caption">DRIVE YOUR PASSION</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="محتويات الموقع">
+      <div><strong>🚗</strong><span>موديلات متنوعة</span></div>
+      <div><strong>🛠️</strong><span>نصائح صيانة</span></div>
+      <div><strong>⚙️</strong><span>معلومات ومواصفات</span></div>
+    </section>
+
+    <section class="section" id="cars">
+      <div class="section-heading">
+        <div><span class="eyebrow">اختار اللي يناسبك</span><h2>اكتشف السيارات</h2></div>
+        <label class="search-box">⌕ <input id="carSearch" type="search" placeholder="ابحث عن سيارة..."></label>
+      </div>
+      <p class="catalog-count" id="carCount">32 موديل</p>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">الكل</button>
+        <button class="filter" data-filter="اقتصادية">اقتصادية</button>
+        <button class="filter" data-filter="رياضية">رياضية</button>
+        <button class="filter" data-filter="عائلية">عائلية</button>
+      </div>
+      <div class="car-grid" id="carGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>مفيش نتائج مطابقة للبحث.</p>
+      <p class="note">المعلومات هنا تعريفية عامة، وقد تختلف المواصفات حسب سنة الصنع والفئة والسوق.</p>
+    </section>
+
+    <section class="tips-section" id="tips">
+      <div class="section">
+        <span class="eyebrow">خلي عربيتك في أفضل حالة</span>
+        <h2>نصائح مهمة للصيانة</h2>
+        <div class="tips-grid">
+          <div class="tip"><span>🛢️</span><h3>زيت المحرك</h3><p>راجع مستوى الزيت والتزم بموعد تغييره حسب كتيب السيارة.</p></div>
+          <div class="tip"><span>🛞</span><h3>ضغط الإطارات</h3><p>افحص ضغط الإطارات وهي باردة وفق الرقم الموصى به من الشركة.</p></div>
+          <div class="tip"><span>🔋</span><h3>البطارية</h3><p>تابع حالة البطارية ونظافة أطرافها، واطلب فحصها عند ضعف التشغيل.</p></div>
+          <div class="tip"><span>🧰</span><h3>الصيانة الدورية</h3><p>لا تهمل الفحوصات الدورية والفرامل والإنارة وسوائل السيارة.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div><span class="eyebrow">من شغف السيارات إلى المعرفة</span><h2>كل حاجة عن عربيتك في مكان واحد</h2></div>
+      <p>موقع تعريفي لعشاق السيارات، يجمع معلومات مبسطة عن أنواع السيارات ومكوناتها والعناية بها. اتصفح الأقسام واستخدم البحث للوصول للمعلومة بسهولة.</p>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#home">🚘 <b>DriveX</b></a><p>© <span id="year"></span> DriveX — صُمم بحب لعشاق المحركات.</p></footer>
+
+  <dialog id="carDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="إغلاق">×</button>
+    <div class="dialog-icon">🚘</div>
+    <h2 id="dialogTitle">اسم السيارة</h2>
+    <p id="dialogText"></p>
+    <div id="dialogSpecs" class="dialog-specs"></div>
+    <p class="dialog-hint">المواصفات قد تختلف حسب الفئة وسنة الموديل. أي خانة غير معلنة تعني أن بياناتها لم تُتحقق بعد من مصدر موثوق.</p>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
